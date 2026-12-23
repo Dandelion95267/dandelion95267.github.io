@@ -19,6 +19,20 @@ window.portfolio = {
   },
   projects: [
     {
+      id: "enterprise-knowledge-agent", title: "企业知识库与智能工单 Agent", category: "agent", type: "AI Agent 应用", visual: "agent", visualLabel: "IT / SERVICE DESK", period: "2026.12—至今", subtitle: "带来源的知识问答、VPN 排障与人工确认工单",
+      description: "用 LangGraph 编排企业 IT 服务台。从检索内部手册和查询模拟服务状态，到生成、分诊和审批工单。",
+      tags: ["LangGraph", "FastAPI", "React", "MCP", "BGE-M3", "BM25", "SQLite"],
+      overview: "员工可以询问 VPN、账号和打印故障。系统根据相关对话补全追问，检索知识库并展示引用。员工明确报修时，系统生成工单草稿并等待人工确认。下方截图来自本地演示，使用模拟手册和工单数据。",
+      features: [
+        "通过 Supervisor 分派任务，由查询规划、知识问答、工单草稿与工单分诊 Agent 完成各自的步骤。VPN 排障 Skill 通过自建 MCP 工具查询模拟服务状态，再按结果提示服务异常或检索手册。",
+        "用 BGE-M3 召回语义相近的片段，用 BM25 匹配错误码和型号，再用 RRF 融合。以 45 份模拟手册和 20 道进阶题对照，Hit@1 从 15/20 提升至 18/20，两种策略的 Recall@5 均为 100%。",
+        "按会话取相关历史补全问题，按用户保存设备、操作系统和回答偏好。12 条离线记忆用例覆盖跨会话读写、更新与隔离。",
+        "草稿和 Checkpoint 分别持久化，页面刷新后仍可从列表审批。使用 SQLite 事务领取审批执行权，约束工单状态、审计和回复一起提交。100 条合成评测中，异常恢复、权限与并发审批场景 18/18 通过。"
+      ],
+      learning: "用文档状态和引用约束知识检索，用持久化状态和事务保障人工审批。检索数字来自同题集对照，审批恢复覆盖已测试的并发和应用内异常场景。",
+      source: "https://github.com/Dandelion95267/enterprise-knowledge-agent", demo: "", paper: ""
+    },
+    {
       id: "trip-planner", title: "旅游助手 · 规划与审核双 Agent", category: "agent", type: "AI Agent 应用", visual: "agent", visualLabel: "TRIP / PLANNER", period: "2026.11—至今", subtitle: "规划、工具调用、约束检查与审核回退的双 Agent 工作流",
       description: "接入高德 MCP 工具，将行程规划、程序校验与审核回退组织成一个完整应用。",
       tags: ["Python", "HelloAgents", "MCP", "FastAPI", "Vue 3"],

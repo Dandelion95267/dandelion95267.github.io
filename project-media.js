@@ -2,6 +2,11 @@
   'use strict';
   if (document.querySelector('.project-image-viewer')) return;
   const galleries = {
+    'enterprise-knowledge-agent': [
+      {src:'assets/enterprise-knowledge-agent/knowledge-answer.jpg', title:'知识问答与来源引用', description:'查询 VPN 证书故障，展开回答引用的手册片段。'},
+      {src:'assets/enterprise-knowledge-agent/ticket-draft.jpg', title:'工单草稿与人工确认', description:'报修后生成草稿，展示故障类别、影响范围、优先级和负责团队。'},
+      {src:'assets/enterprise-knowledge-agent/ticket-open.jpg', title:'刷新后审批并提交', description:'页面刷新后从工单列表确认草稿，工单变为待处理。'}
+    ],
     'trip-planner': [
       {src:'assets/trip-planner/preferences.jpg', title:'需求与偏好设置', description:'目的地、出发日期、交通与住宿偏好，以及步行上限等约束。'},
       {src:'assets/trip-planner/review.jpg', title:'行程生成与审核反馈', description:'三日行程概览、审核结论与参考提醒。'},
@@ -42,7 +47,7 @@
     const container = document.querySelector('#dialog-content');
     if (!items || !container || !document.querySelector('#project-dialog').open) return;
     const section = document.createElement('section'); section.className = 'project-gallery'; section.setAttribute('aria-label','项目实机演示');
-    section.innerHTML = `<div class="gallery-heading"><h3>项目实机演示</h3><p>点击图片放大查看</p></div><div class="gallery-grid">${items.map((item,index)=>`<button class="gallery-item" type="button" data-image-index="${index}" aria-label="放大查看${escape(item.title)}"><span class="gallery-thumbnail"><img src="${escape(item.src)}" alt="旅游助手：${escape(item.title)}" loading="lazy" decoding="async"></span><strong>${escape(item.title)}</strong><span class="gallery-description">${escape(item.description)}</span></button>`).join('')}</div>`;
+    section.innerHTML = `<div class="gallery-heading"><h3>项目实机演示</h3><p>点击图片放大查看</p></div><div class="gallery-grid">${items.map((item,index)=>`<button class="gallery-item" type="button" data-image-index="${index}" aria-label="放大查看${escape(item.title)}"><span class="gallery-thumbnail"><img src="${escape(item.src)}" alt="${escape(item.title)}" loading="lazy" decoding="async"></span><strong>${escape(item.title)}</strong><span class="gallery-description">${escape(item.description)}</span></button>`).join('')}</div>`;
     const tags = container.querySelector('.tags');
     if (tags) tags.after(section); else container.append(section);
     section.addEventListener('click', click => { const button = click.target.closest('[data-image-index]'); if (button) open(items,Number(button.dataset.imageIndex)); });
